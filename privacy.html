@@ -65,42 +65,58 @@
     <p class="meta">
       <strong>Extension:</strong> Review Exporter &amp; Defect Analyzer for Amazon, Etsy &amp; Trustpilot (ReviewRadar)<br />
       <strong>Publisher:</strong> LuoTools<br />
-      <strong>Effective Date:</strong> November 28, 2026
+      <strong>Version:</strong> 1.1.0<br />
+      <strong>Effective Date:</strong> December 1, 2026
     </p>
 
     <div class="callout">
-      Short version: All review parsing, pain-point keyword analysis, and CSV/Markdown/JSON file exports run 100% locally inside your browser. LuoTools does not collect, transmit, store, or sell any user data or browsing activity.
+      Review content stays local: review extraction, pain-point keyword analysis, and file generation happen inside your browser. The extension does not upload extracted reviews, review authors, page titles, or source-page URLs to LuoTools. Optional Pro activation and revalidation send your license key and product ID to our licensing server. Purchases use a separate Stripe Checkout flow.
     </div>
 
-    <h2>1. Data We Collect</h2>
+    <h2>1. Review Content and Free Features</h2>
     <p>
-      <strong>None.</strong> ReviewRadar does not collect personal information, browsing history, seller account data, or extracted reviews. Version 1.0.0 makes zero external network requests.
+      ReviewRadar reads visible public reviews on supported Amazon, Etsy, and Trustpilot pages to provide local review statistics, filters, and downloads. CSV and Markdown exports and local statistics are free. Pro adds JSON export and Copy AI Audit Prompt for a one-time $14.99 USD license. No LuoTools account or license is required for the free features.
     </p>
 
     <h2>2. How Page Content Is Processed</h2>
     <ul>
-      <li>When you click the extension icon on a supported product or review page (Amazon, Etsy, or Trustpilot), the extension reads visible public review elements in your active tab solely to compute star/defect summaries and generate downloadable CSV, Markdown, or JSON files on your computer.</li>
-      <li>All processing happens locally in browser memory and never leaves your device.</li>
+      <li>When you open the popup on a supported product or review page, its content script reads review text, ratings, reviewer names, dates, and available review metadata to calculate statistics and generate the files you request.</li>
+      <li>The extension processes this review content in browser memory and writes requested exports to your computer. It does not transmit this content to our licensing server, Stripe, or an AI provider.</li>
+      <li>Copy AI Audit Prompt copies a prompt containing a sample of reviews to your clipboard. It does not run an AI model. If you paste the prompt or upload an export into another service, that is a separate action under that service's privacy terms.</li>
     </ul>
 
-    <h2>3. Local Preferences Storage</h2>
-    <p>
-      ReviewRadar uses <code>chrome.storage.local</code> solely to remember your preferred export file format on your own device.
-    </p>
+    <h2>3. Local Storage and License Verification</h2>
+    <ul>
+      <li><code>chrome.storage.local</code> remembers your preferred export format. If you activate Pro, it also stores your license key, activation status, and the time of successful verification on your device.</li>
+      <li>When you activate a license, the extension sends <code>licenseKey</code> and <code>productId</code> (<code>review_radar</code>) over HTTPS to <code>https://luotools-license-worker.luozhuangzi96.workers.dev/verify</code>.</li>
+      <li>When a saved Pro license is present, the extension sends those same fields again when the popup opens to revalidate it. A previously verified license may remain available while the server cannot be reached; a revoked or unknown key can be removed from local storage.</li>
+      <li>The licensing service uses Cloudflare Workers and Cloudflare KV to process license checks and hold license/order records. Network connections expose ordinary connection metadata, such as the connecting IP address, to the hosting provider. Extracted reviews and source-page URLs are not included in the extension's verification request.</li>
+    </ul>
 
     <h2>4. Permissions Explanation</h2>
     <ul>
       <li><strong>activeTab</strong>: Used only when you click the extension icon to communicate with the active supported tab.</li>
-      <li><strong>storage</strong>: Used only to save your preferred export format locally.</li>
+      <li><strong>storage</strong>: Saves your preferred export format and, when applicable, your Pro key and activation status locally.</li>
       <li><strong>Host access (Amazon, Etsy, Trustpilot only)</strong>: Strictly scoped to supported shopping/review sites so the content script can parse visible public review cards when requested by you.</li>
     </ul>
 
-    <h2>5. Third-Party Disclaimer</h2>
+    <h2>5. Purchases and Service Providers</h2>
+    <p>
+      Buy License opens the LuoTools purchase page at <code>https://luotools-license-worker.luozhuangzi96.workers.dev/pay/review-radar</code>. Continuing checkout opens Stripe's hosted payment flow. Stripe handles the payment information you enter there; card information is not entered into or read by the ReviewRadar extension.
+    </p>
+    <p>
+      The commerce service receives order details needed to issue and manage a license, including the customer's email address, product, amount and currency, payment/session identifiers, payment status, and license key. These records are stored by our service using Cloudflare KV. Where email delivery is configured, our email provider Resend processes the recipient email and license/order message to deliver your license. The purchase pages and providers process their own connection data separately from the extension. We use these records to fulfill orders, validate access, provide support, and handle payment or refund status; extracted reviews are not part of these records.
+    </p>
+    <p>
+      The extension contains no analytics tracking or remote AI service. If you choose a separate AI provider for a copied prompt, review that provider's terms before sharing review content. Contact us about access to, correction of, or deletion of licensing/order data; some payment records may need to be retained for applicable business and legal requirements.
+    </p>
+
+    <h2>6. Third-Party Disclaimer</h2>
     <p>
       LuoTools is an independent software publisher. ReviewRadar is not affiliated with, endorsed by, or sponsored by Amazon.com, Inc., Etsy, Inc., or Trustpilot A/S.
     </p>
 
-    <h2>6. Contact</h2>
+    <h2>7. Contact</h2>
     <p>
       Questions or support requests: <a href="mailto:luozhuangzi96@gmail.com">luozhuangzi96@gmail.com</a>.
     </p>
